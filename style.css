@@ -1,0 +1,151 @@
+/* ===== Healthify – base stylesheet (layout; colours come from the internal CSS in index.html) ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  color: #2d2a45;
+  line-height: 1.7;
+  transition: background-color 0.4s, color 0.4s;
+}
+
+/* ---------- Header / nav ---------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 30px;
+  padding: 16px 6%;
+}
+header h1 { font-size: 1.7rem; letter-spacing: 0.5px; }
+nav a { font-size: 0.97rem; }
+
+/* ---------- Pages ---------- */
+main { min-height: 70vh; }
+
+.page:not(#home) {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 50px 6% 60px;
+}
+.page h2 { font-size: 2rem; margin-bottom: 10px; }
+
+.hero { text-align: center; padding: 90px 6% 80px; }
+.hero p { font-size: 1.15rem; margin-top: 14px; }
+.hero h2 { margin-bottom: 0; }
+
+/* ---------- Cards ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 24px;
+}
+.card { padding: 20px 16px 24px; }
+.card figure { margin: 0; }
+.card figcaption { font-weight: 700; font-size: 1.15rem; margin: 10px 0 4px; }
+.card img { object-fit: cover; }
+
+/* ---------- Facts ---------- */
+.col p { line-height: 1.7; }
+
+/* ---------- Media ---------- */
+.media-wrap { text-align: center; }
+.media-wrap p { margin: 22px 0 10px; font-weight: 600; }
+video { width: 100%; max-width: 720px; border-radius: 16px; }
+audio { width: 100%; max-width: 520px; }
+
+/* ---------- Table ---------- */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: rgba(255, 255, 255, 0.85); border-radius: 14px; overflow: hidden; }
+caption { padding: 12px; caption-side: bottom; font-size: 0.9rem; opacity: 0.8; }
+th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid #ddd6fe; }
+
+/* ---------- BMI + Form ---------- */
+.bmi-box { max-width: 480px; margin: 0 auto; padding: 26px; }
+.bmi-box button { margin-top: 16px; }
+#bmiResult { margin-top: 14px; font-weight: 600; text-align: center; }
+
+form { max-width: 620px; margin: 0 auto; }
+fieldset { padding: 26px; }
+legend { padding: 0 10px; font-weight: 700; }
+label { display: block; margin-top: 14px; font-weight: 600; font-size: 0.95rem; }
+input[type=text], input[type=email], input[type=password], input[type=number],
+input[type=date], select, textarea {
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 14px;
+  border: 1.5px solid #c4b5fd;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #2d2a45;
+  font-family: inherit;
+  font-size: 1rem;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+}
+input[type=range] { width: 100%; margin-top: 8px; }
+input[type=color] { margin-top: 6px; width: 60px; height: 36px; border: none; background: none; }
+fieldset p { margin-top: 14px; font-weight: 600; font-size: 0.95rem; }
+.inline { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 6px; }
+.inline label { display: inline-flex; align-items: center; gap: 6px; margin-top: 0; font-weight: 500; }
+fieldset .inline + .inline, fieldset textarea + .inline { margin-top: 22px; }
+#formMsg { margin-top: 12px; text-align: center; color: #5b21b6; }
+
+/* ---------- Buttons ---------- */
+button {
+  background: #7c3aed;
+  color: #fff;
+  border: none;
+  padding: 11px 26px;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+button.secondary { background: transparent; border: 2px solid #a78bfa; color: #5b21b6; }
+footer button.secondary { color: #fff; }
+
+/* ---------- Aside + footer ---------- */
+aside { max-width: 700px; margin: 40px auto 50px; padding: 20px 26px; border-radius: 14px; color: #3b0764; }
+aside h3 { margin-bottom: 4px; }
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 24px 6%;
+}
+
+/* ---------- Dark mode ---------- */
+body.dark { background-color: #14122b; color: #ece9ff; }
+body.dark h2 { color: #ffffff; }
+body.dark .card, body.dark fieldset, body.dark .bmi-box { background-color: rgba(31, 28, 61, 0.95); border-color: #3b3670; }
+body.dark .shortcuts .card h3 { color: #c4b5fd; }
+body.dark table { background: rgba(31, 28, 61, 0.95); }
+body.dark th, body.dark td { border-color: #3b3670; }
+body.dark tbody tr:hover { background-color: #2a2552; }
+body.dark aside { background-color: #2a2552; color: #ece9ff; }
+body.dark input[type=text], body.dark input[type=email], body.dark input[type=password],
+body.dark input[type=number], body.dark input[type=date], body.dark select, body.dark textarea {
+  background: #14122b; color: #ece9ff; border-color: #3b3670;
+}
+body.dark #formMsg { color: #c4b5fd; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  header { justify-content: center; text-align: center; }
+  footer { justify-content: center; text-align: center; }
+}
+@media (max-width: 600px) {
+  .hero { padding: 60px 6% 55px; }
+  .page:not(#home) { padding-top: 36px; }
+}

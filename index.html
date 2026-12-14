@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Healthify</title>
+
+  <!-- EXTERNAL CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- INTERNAL CSS -->
+  <style>
+    /* Change the main colors to purple / dark blue */
+    :root {
+      --green: #7c3aed;
+      --dark-green: #4c1d95;
+      --light: #f5f3ff;
+    }
+
+    /* Background colors */
+    body {
+      background: linear-gradient(160deg, #ede9fe 0%, #ddd6fe 50%, #e0e7ff 100%);
+      background-attachment: fixed;
+    }
+    body.dark {
+      background-image: none;
+    }
+    header {
+      background: linear-gradient(90deg, #1e1b4b, #4c1d95);
+      box-shadow: 0 4px 15px rgba(30, 27, 75, 0.4);
+      color: #ffffff;
+    }
+    header h1, header nav a {
+      color: #ffffff;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    nav a {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background-color 0.3s, transform 0.3s;
+    }
+    nav a:hover {
+      background-color: #7c3aed;
+      transform: scale(1.2);
+    }
+    nav a.active {
+      background-color: rgba(255, 255, 255, 0.18);
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 55%, #7c3aed 100%);
+      border-radius: 0 0 40px 40px;
+      color: #ffffff;
+    }
+    .hero p {
+      color: #f5f3ff;
+    }
+    footer {
+      background: linear-gradient(90deg, #1e1b4b, #4c1d95);
+      border-radius: 40px 40px 0 0;
+      color: #ffffff;
+    }
+    aside {
+      background-color: #ede9fe;
+      border-left: 6px solid #a78bfa;
+    }
+    fieldset {
+      background-color: rgba(255, 255, 255, 0.8);
+      border: 2px solid #c4b5fd;
+      border-radius: 20px;
+    }
+
+    /* Other elements */
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    h2 {
+      color: #3b0764;
+      text-align: center;
+    }
+    .hero h2 {
+      color: #ffffff;
+      font-size: 2.6rem;
+    }
+    input {
+      accent-color: #7c3aed;
+    }
+    th {
+      background-color: #5b21b6;
+      color: #ffffff;
+    }
+    th, td {
+      border-color: #ddd6fe;
+    }
+    tbody tr:hover {
+      background-color: #ede9fe;
+    }
+    .bmi-box {
+      background-color: rgba(255, 255, 255, 0.8);
+      border: 2px solid #c4b5fd;
+      border-radius: 20px;
+    }
+
+    /* Clock box (used by java.js) */
+    .clock-box {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 12px 25px;
+      background-color: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 15px;
+      color: #ffffff;
+    }
+    .clock-box p {
+      margin: 3px 0;
+      color: #f3e8ff;
+    }
+    #clock {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    /* Cards: round and square images */
+    .card {
+      background-color: rgba(255, 255, 255, 0.9);
+      border: 2px solid #c4b5fd;
+      border-radius: 22px;
+      box-shadow: 0 6px 18px rgba(76, 29, 149, 0.2);
+    }
+    .card img {
+      width: 150px;
+      height: 150px;
+      margin: 15px auto 0;
+      display: block;
+      border: 4px solid #a78bfa;
+    }
+    .card:nth-child(odd) img {
+      border-radius: 50%;
+    }
+    .card:nth-child(even) img {
+      border-radius: 20px;
+    }
+    .card figcaption,
+    .card p {
+      text-align: center;
+    }
+
+    /* Three different coloured columns */
+    .columns {
+      display: flex;
+      gap: 20px;
+    }
+    .col {
+      flex: 1;
+      padding: 20px;
+      border-radius: 20px;
+      color: #ffffff;
+      transition: transform 0.4s;
+    }
+    .col:hover {
+      transform: translateY(-8px);
+    }
+    .col h3 {
+      margin-bottom: 10px;
+    }
+    .col1 { background: linear-gradient(160deg, #4c1d95, #7c3aed); }
+    .col2 { background: linear-gradient(160deg, #1e3a8a, #3b82f6); }
+    .col3 { background: linear-gradient(160deg, #1e1b4b, #6366f1); }
+
+    @media (max-width: 768px) {
+      .columns { flex-direction: column; }
+    }
+    @media (max-width: 600px) {
+      .hero h2 { font-size: 1.7rem; }
+    }
+
+    /* HOVER + TRANSITION + TRANSFORM */
+    .card {
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+    .card:hover {
+      transform: translateY(-10px) rotate(-2deg) scale(1.05);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    }
+    button {
+      transition: background-color 0.3s, transform 0.3s;
+    }
+    button:hover {
+      background-color: #4c1d95;
+      transform: scale(1.1);
+    }
+
+    /* ANIMATION */
+    .hero h2 {
+      animation: slideDown 1.5s ease-out;
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-50px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    aside {
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.05); }
+    }
+
+    
+    /* ===== PAGES: one page shown at a time, smooth fade between them ===== */
+    .page { display: none; }
+    .page.active { display: block; animation: pageIn 0.55s ease both; }
+    .page.leaving { display: block; animation: pageOut 0.25s ease both; }
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pageOut {
+      from { opacity: 1; transform: translateY(0); }
+      to   { opacity: 0; transform: translateY(-14px); }
+    }
+    .page-sub { text-align: center; margin: -6px auto 30px; opacity: 0.8; }
+
+    /* Home: intro text + shortcut cards */
+    .intro { max-width: 720px; margin: 0 auto; padding: 50px 6% 10px; text-align: center; }
+    .intro h2 { margin-bottom: 12px; }
+    .shortcuts {
+      max-width: 1000px; margin: 0 auto; padding: 20px 6% 10px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 22px;
+    }
+    .shortcuts a { text-decoration: none; color: inherit; }
+    .shortcuts .card { padding: 24px 16px; height: 100%; }
+    .shortcuts .card h3 { color: #4c1d95; margin-bottom: 6px; text-align: center; }
+    .shortcuts .emoji { display: block; text-align: center; font-size: 2.2rem; margin-bottom: 6px; }
+    .hero .btn {
+      display: inline-block; margin-top: 24px; padding: 11px 28px; border-radius: 30px;
+      background: #7c3aed; color: #fff; text-decoration: none;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      transition: background-color 0.3s, transform 0.3s;
+    }
+    .hero .btn:hover { background: #a78bfa; transform: scale(1.08); }
+    nav a.active { background-color: rgba(255, 255, 255, 0.18); }
+    @media (prefers-reduced-motion: reduce) { .page.active, .page.leaving { animation: none; } }
+  </style>
+</head>
+<body>
+
+  <!-- SEMANTIC: header + nav -->
+  <header>
+    <h1>Healthify</h1>
+    <nav id="mainNav">
+      <a href="#home">Home</a>
+      <a href="#tips">Tips</a>
+      <a href="#facts">Facts</a>
+      <a href="#media">Media</a>
+      <a href="#chart">Chart</a>
+      <a href="#bmi">BMI</a>
+      <a href="#join">Join</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ PAGE: HOME ============ -->
+    <section id="home" class="page active">
+      <div class="hero">
+        <h2 id="greeting">Welcome!</h2>
+        <p>Your simple guide to a <strong>healthier you</strong>.</p>
+
+        <!-- Live clock (filled by java.js) -->
+        <div class="clock-box">
+          <p id="clock"></p>
+          <p id="date"></p>
+          <p id="utc"></p>
+        </div>
+        <div><a class="btn" href="#tips">Start with Health Tips</a></div>
+      </div>
+
+      <div class="intro">
+        <h2>Why Healthify?</h2>
+        <p>Being healthy does not need big changes. Healthify brings easy tips, quick facts, a daily chart and a BMI calculator together in one place, made especially for students and teenagers.</p>
+      </div>
+
+      <div class="shortcuts">
+        <a href="#tips"><article class="card"><span class="emoji">🥗</span><h3>Tips</h3><p>Four pillars of health</p></article></a>
+        <a href="#facts"><article class="card"><span class="emoji">💡</span><h3>Facts</h3><p>Body, mind and habits</p></article></a>
+        <a href="#media"><article class="card"><span class="emoji">🎬</span><h3>Media</h3><p>Watch and listen</p></article></a>
+        <a href="#chart"><article class="card"><span class="emoji">📊</span><h3>Chart</h3><p>Your daily health chart</p></article></a>
+        <a href="#bmi"><article class="card"><span class="emoji">⚖️</span><h3>BMI</h3><p>Check your BMI</p></article></a>
+        <a href="#join"><article class="card"><span class="emoji">🤝</span><h3>Join</h3><p>Become a club member</p></article></a>
+      </div>
+
+      <!-- SEMANTIC: aside -->
+      <aside>
+        <h3>Did you know?</h3>
+        <p>Laughing for a few minutes can lower stress and help your heart.</p>
+      </aside>
+    </section>
+    <!-- ============ PAGE: TIPS ============ -->
+    <section id="tips" class="page">
+      <h2>Four Pillars of Health</h2>
+      <p class="page-sub">Build these habits and feel the difference.</p>
+      <div class="cards">
+        <article class="card">
+          <figure>
+            <img src="Person jogging in a park.jpg" alt="Person jogging in a park">
+            <figcaption>Exercise</figcaption>
+          </figure>
+          <p>Move for at least 30 minutes every day.</p>
+        </article>
+        <article class="card">
+          <figure>
+            <img src="Bowl of fresh fruits and vegetables.jpg" alt="Bowl of fresh fruits and vegetables">
+            <figcaption>Nutrition</figcaption>
+          </figure>
+          <p>Fill your plate with fruits, vegetables and whole grains.</p>
+        </article>
+        <article class="card">
+          <figure>
+            <img src="Person sleeping peacefully.jpg" alt="Person sleeping peacefully">
+            <figcaption>Sleep</figcaption>
+          </figure>
+          <p>Teenagers need 8 to 10 hours of sleep each night.</p>
+        </article>
+        <article class="card">
+          <figure>
+            <img src="Person meditating.jpg" alt="Person meditating">
+            <figcaption>Mental health</figcaption>
+          </figure>
+          <p>Take breaks, breathe deeply and talk about your feelings.</p>
+        </article>
+      </div>
+    </section>
+    <!-- ============ PAGE: FACTS ============ -->
+    <section id="facts" class="page">
+      <h2>Health Facts</h2>
+      <p class="page-sub">Know your body, mind and daily habits.</p>
+      <div class="columns">
+        <div class="col col1">
+          <h3>Body</h3>
+          <p>Regular exercise makes your heart stronger and your bones healthy. Drinking enough water keeps you cool and full of energy.</p>
+        </div>
+        <div class="col col2">
+          <h3>Mind</h3>
+          <p>Good sleep helps your brain remember what you studied. Short breaks and deep breaths keep stress low and your mood happy.</p>
+        </div>
+        <div class="col col3">
+          <h3>Habits</h3>
+          <p>Wash your hands with soap, eat fruits and vegetables of different colors, and spend some time outside in the sun every day.</p>
+        </div>
+      </div>
+    </section>
+    <!-- ============ PAGE: MEDIA ============ -->
+    <section id="media" class="page">
+      <h2>Watch and Listen</h2>
+      <p class="page-sub">Take a short break with a video and some calm music.</p>
+      <div class="media-wrap">
+        <video controls>
+          <source src="Health.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <p>Relaxing music:</p>
+        <audio controls>
+          <source src="Sunborn - Evening Thoughts (freetouse.com).mp3" type="audio/mpeg">
+          Your browser does not support the audio tag.
+        </audio>
+      </div>
+    </section>
+    <!-- ============ PAGE: CHART ============ -->
+    <section id="chart" class="page">
+      <h2>Daily Health Chart</h2>
+      <p class="page-sub">Recommended daily habits for teenagers.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Recommended daily habits for teenagers</caption>
+          <thead>
+            <tr><th>Habit</th><th>Amount</th><th>Benefit</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Water</td><td>6 to 8 glasses</td><td>Keeps you hydrated</td></tr>
+            <tr><td>Exercise</td><td>30 to 60 minutes</td><td>Strong heart and muscles</td></tr>
+            <tr><td>Sleep</td><td>8 to 10 hours</td><td>Better focus</td></tr>
+            <tr><td>Fruits and vegetables</td><td>5 servings</td><td>Vitamins and fibre</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <!-- ============ PAGE: BMI ============ -->
+    <section id="bmi" class="page">
+      <h2>BMI Calculator</h2>
+      <p class="page-sub">Check your body mass index in seconds.</p>
+      <div class="bmi-box">
+        <label for="weight">Weight (kg)</label>
+        <input type="number" id="weight" placeholder="e.g. 55">
+        <label for="height">Height (cm)</label>
+        <input type="number" id="height" placeholder="e.g. 160">
+        <button id="bmiBtn">Calculate BMI</button>
+        <p id="bmiResult"></p>
+      </div>
+    </section>
+    <!-- ============ PAGE: JOIN ============ -->
+    <section id="join" class="page">
+      <h2>Join Our Health Club</h2>
+      <p class="page-sub">Fill in your details to become a member.</p>
+      <form id="healthForm" action="#" method="post">
+        <fieldset>
+          <legend>Your details</legend>
+
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required>
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" minlength="6" required>
+
+          <label for="age">Age</label>
+          <input type="number" id="age" name="age" min="5" max="100">
+
+          <label for="dob">Date of birth</label>
+          <input type="date" id="dob" name="dob">
+
+          <p>Gender</p>
+          <div class="inline">
+            <label><input type="radio" name="gender" value="female"> Female</label>
+            <label><input type="radio" name="gender" value="male"> Male</label>
+            <label><input type="radio" name="gender" value="other"> Other</label>
+          </div>
+
+          <p>Your health goals</p>
+          <div class="inline">
+            <label><input type="checkbox" name="goal" value="fitness"> Fitness</label>
+            <label><input type="checkbox" name="goal" value="diet"> Diet</label>
+            <label><input type="checkbox" name="goal" value="sleep"> Sleep</label>
+          </div>
+
+          <label for="activity">Activity level</label>
+          <select id="activity" name="activity">
+            <option value="">-- Choose --</option>
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+          </select>
+
+          <label for="water">Glasses of water per day: <output id="waterOut">4</output></label>
+          <input type="range" id="water" name="water" min="0" max="12" value="4">
+
+          <label for="color">Favourite colour</label>
+          <input type="color" id="color" name="color" value="#7c3aed">
+
+          <label for="msg">Message</label>
+          <textarea id="msg" name="msg" rows="4" placeholder="Tell us about your health routine"></textarea>
+
+          <div class="inline">
+            <button type="submit">Join now</button>
+            <button type="reset" class="secondary">Clear form</button>
+          </div>
+          <p id="formMsg" role="status"></p>
+        </fieldset>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- SEMANTIC: footer -->
+  <footer>
+    <p>&copy; IT 3 54 and 48</p>
+    <!-- Theme button uses INTERNAL JS below -->
+    <button id="themeBtn" class="secondary">Toggle dark mode</button>
+  </footer>
+
+  <!-- INTERNAL JS (written inside this HTML file) -->
+  <script>
+    // Greeting
+    var hour = new Date().getHours();
+    var text = "Good evening!";
+    if (hour < 12) { text = "Good morning!"; }
+    else if (hour < 18) { text = "Good afternoon!"; }
+    document.getElementById("greeting").textContent = text + " Let's stay healthy.";
+
+    // Dark mode (remembered)
+    try {
+      if (localStorage.getItem("healthifyTheme") === "dark") { document.body.classList.add("dark"); }
+    } catch (e) {}
+    document.getElementById("themeBtn").addEventListener("click", function () {
+      document.body.classList.toggle("dark");
+      try {
+        localStorage.setItem("healthifyTheme", document.body.classList.contains("dark") ? "dark" : "light");
+      } catch (e) {}
+    });
+
+    // Page switching: show one page at a time with a smooth fade
+    var allSections = document.querySelectorAll("main > section");
+    for (var k = 0; k < allSections.length; k++) {
+      allSections[k].classList.add("page");
+      if (allSections[k].id === "home") { allSections[k].classList.add("active"); }
+    }
+    var navLinks = document.querySelectorAll("#mainNav a");
+    var currentPage = "home";
+
+    function showPage(id) {
+      var target = document.getElementById(id);
+      if (!target || !target.classList.contains("page")) { id = "home"; target = document.getElementById("home"); }
+      if (id === currentPage) { return; }
+
+      var old = document.getElementById(currentPage);
+      currentPage = id;
+
+      for (var i = 0; i < navLinks.length; i++) {
+        navLinks[i].classList.toggle("active", navLinks[i].getAttribute("href") === "#" + id);
+      }
+
+      old.classList.remove("active");
+      old.classList.add("leaving");
+      setTimeout(function () {
+        old.classList.remove("leaving");
+        target.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }, 250);
+    }
+
+    window.addEventListener("hashchange", function () {
+      showPage(location.hash.slice(1) || "home");
+    });
+
+    // Open the right page if the link has a #page in it
+    (function () {
+      var start = location.hash.slice(1);
+      if (start && document.getElementById(start) && document.getElementById(start).classList.contains("page")) {
+        document.getElementById("home").classList.remove("active");
+        document.getElementById(start).classList.add("active");
+        currentPage = start;
+      }
+      for (var i = 0; i < navLinks.length; i++) {
+        navLinks[i].classList.toggle("active", navLinks[i].getAttribute("href") === "#" + currentPage);
+      }
+    })();
+  </script>
+
+  <!-- EXTERNAL JS (separate files) -->
+  <script src="java.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
